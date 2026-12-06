@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+storage/
+**/__pycache__/
+**/.pytest_cache/
+apps/web/node_modules/
+apps/web/.next/
+apps/web/test-results/
+apps/web/playwright-report/
+apps/web/tsconfig.tsbuildinfo

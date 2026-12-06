@@ -1,0 +1,27 @@
+{
+  "dataset": "synthetic users (300) over seed catalog \u2014 simulated, not production",
+  "k": 10,
+  "text_embedder": "lexical-hash@1.0",
+  "results": {
+    "popularity": {
+      "precision@10": 0.041,
+      "recall@10": 0.2644,
+      "ndcg@10": 0.1406
+    },
+    "content": {
+      "precision@10": 0.0767,
+      "recall@10": 0.4389,
+      "ndcg@10": 0.3128
+    },
+    "item_cf": {
+      "precision@10": 0.0823,
+      "recall@10": 0.4889,
+      "ndcg@10": 0.3528
+    },
+    "hybrid": {
+      "precision@10": 0.085,
+      "recall@10": 0.4922,
+      "ndcg@10": 0.3679
+    }
+  }
+}

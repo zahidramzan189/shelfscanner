@@ -1,0 +1,7 @@
+# Optional heavier models (CPU wheels shown; pick CUDA builds for GPU hosts).
+# Enable with IMAGE_EMBEDDER=clip / TEXT_EMBEDDER=minilm / OCR_ENGINE=easyocr
+torch>=2.4
+open_clip_torch>=2.26
+sentence-transformers>=3.0
+easyocr>=1.7
+boto3>=1.35  # S3-compatible object storage adapter

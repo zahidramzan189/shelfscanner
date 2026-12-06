@@ -1,0 +1,27 @@
+# Production overrides: docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.production up -d
+# Put a TLS-terminating reverse proxy (Caddy, nginx, a cloud load balancer) in front of `web`.
+services:
+  db:
+    ports: !reset []
+    restart: always
+  redis:
+    restart: always
+  mailpit: !reset null
+  api:
+    ports: !reset []
+    restart: always
+    environment:
+      ENVIRONMENT: production
+      COOKIE_SECURE: "true"
+      EMAIL_BACKEND: smtp
+      SMTP_USE_TLS: "true"
+      LOG_JSON: "true"
+  worker:
+    restart: always
+    environment:
+      ENVIRONMENT: production
+      COOKIE_SECURE: "true"
+      EMAIL_BACKEND: smtp
+      LOG_JSON: "true"
+  web:
+    restart: always

@@ -1,0 +1,21 @@
+# Versions below are the ones the test suite was run against.
+fastapi==0.165.2
+uvicorn[standard]==0.54.0
+pydantic==2.13.5
+pydantic-settings==2.16.4
+email-validator==2.4.0
+sqlalchemy==2.1.10
+alembic==1.20.1
+psycopg[binary]==3.3.9
+pgvector==0.5.1
+redis==8.2.0
+bcrypt==5.1.0
+PyJWT==2.15.0
+python-multipart==0.0.32
+httpx==0.29.0
+numpy==2.5.3
+opencv-python-headless==5.0.0.93
+pillow==13.0.0.post1
+scikit-learn==1.9.1
+rapidfuzz==3.14.7
+pytesseract==0.3.13
