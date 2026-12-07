@@ -20,4 +20,4 @@ RUN mkdir -p /app/storage && chown -R shelf:shelf /app/storage
 USER shelf
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 CMD curl -fsS http://localhost:8000/api/v1/health || exit 1
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*", "--workers", "2"]
+CMD sh -c "alembic upgrade head && python -m app.seed --recreate-covers --admin-email \"$SEED_ADMIN_EMAIL\" ; exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips '*' --workers 1"

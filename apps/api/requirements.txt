@@ -15,7 +15,7 @@ python-multipart==0.0.32
 httpx==0.29.0
 numpy==2.5.3
 opencv-python-headless==5.0.0.93
-pillow==13.0.0.post1
+pillow==13.0.0
 scikit-learn==1.9.1
 rapidfuzz==3.14.7
 pytesseract==0.3.13

@@ -109,8 +109,8 @@ class Settings(BaseSettings):
             problems.append("SECRET_KEY is the development default")
         if not self.cookie_secure:
             problems.append("COOKIE_SECURE must be true")
-        if self.email_backend != "smtp":
-            problems.append("EMAIL_BACKEND must be smtp")
+        if self.email_backend not in ("smtp", "brevo"):
+            problems.append("EMAIL_BACKEND must be smtp or brevo")
         if problems:
             raise RuntimeError("Unsafe production configuration: " + "; ".join(problems))
 
