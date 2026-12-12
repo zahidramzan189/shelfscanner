@@ -100,8 +100,19 @@ class Settings(BaseSettings):
     def is_production(self) -> bool:
         return self.environment == "production"
 
+    @property
+    def frontend_is_local(self) -> bool:
+        return any(h in self.frontend_url.lower() for h in ("localhost", "127.0.0.1", "0.0.0.0"))
+
     def check_production(self) -> None:
         """Fail fast on unsafe production configuration."""
+        if self.email_backend in ("smtp", "brevo") and self.frontend_is_local:
+            # Real emails would carry links to the developer's own machine, not the deployed site.
+            import logging
+            logging.getLogger(__name__).warning(
+                "FRONTEND_URL is %s but EMAIL_BACKEND=%s sends real emails: verification and reset links "
+                "will point to localhost. Set FRONTEND_URL to the public web URL.", self.frontend_url,
+                self.email_backend)
         if not self.is_production:
             return
         problems = []
@@ -111,6 +122,10 @@ class Settings(BaseSettings):
             problems.append("COOKIE_SECURE must be true")
         if self.email_backend not in ("smtp", "brevo"):
             problems.append("EMAIL_BACKEND must be smtp or brevo")
+        if self.email_backend == "brevo" and not self.brevo_api_key:
+            problems.append("BREVO_API_KEY is required when EMAIL_BACKEND=brevo")
+        if self.frontend_is_local:
+            problems.append("FRONTEND_URL must be the public web URL (email links are built from it)")
         if problems:
             raise RuntimeError("Unsafe production configuration: " + "; ".join(problems))
 
